@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Go Chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 连接页 -->
+<section id="scr-connect" class="screen">
+  <div class="page">
+    <div class="card">
+      <div class="brand">Go Chat</div>
+      <div class="uidbox">
+        <div><small>我的 UID</small><b id="myUid">——</b></div>
+        <button class="copy" id="copyBtn">复制</button>
+      </div>
+      <div class="ig">
+        <input class="input" id="peer" placeholder=" " autocomplete="off" spellcheck="false">
+        <label class="lb">对方 UID</label>
+      </div>
+      <button class="btn" id="connectBtn" disabled>请求连接</button>
+      <div class="status" id="connStatus"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 聊天页 -->
+<section id="scr-chat" class="screen hide">
+  <header class="top">
+    <div class="av" id="peerAv">?</div>
+    <div class="tt"><b id="peerName">对方</b><span><i></i><em id="online">0/2</em></span></div>
+    <button class="gear" id="gear" aria-label="设置"></button>
+  </header>
+  <div class="list" id="list">
+    <button class="more hide" id="more">加载更早消息</button>
+  </div>
+  <div class="bar">
+    <div class="fld"><input id="inp" maxlength="1000" placeholder="输入消息" autocomplete="off"></div>
+    <button class="send" id="send" aria-label="发送"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l18-8-8 18-2-8z"/></svg></button>
+  </div>
+</section>
+
+<!-- 设置页 -->
+<section id="scr-settings" class="screen hide">
+  <header class="sub-top">
+    <button class="back" id="back" aria-label="返回">‹</button>
+    <b>设置</b><span></span>
+  </header>
+  <div class="page-body">
+    <div class="sec">当前连接</div>
+    <div class="row"><span>我的 UID</span><b id="setMy">——</b></div>
+    <div class="row"><span>对方 UID</span><b id="setPeer">—</b></div>
+    <div class="row"><span>运行模式</span><b id="mode">—</b></div>
+    <div class="sec">操作</div>
+    <button class="btn danger" id="disconnectBtn">解除连接</button>
+    <div class="status" id="setStatus"></div>
+  </div>
+</section>
+
+<!-- 弹窗 -->
+<div class="modal hide" id="modal">
+  <div class="dialog">
+    <h3 id="mTitle"></h3>
+    <p id="mBody"></p>
+    <div class="acts">
+      <button class="btn soft" id="mNo"></button>
+      <button class="btn" id="mYes"></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
