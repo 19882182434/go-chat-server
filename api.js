@@ -4,7 +4,7 @@
    CONFIG.MODE = 'remote' 接入真实后端，需填写 API_BASE
    两种模式返回的数据结构完全一致。
    ========================================================== */
-const CONFIG={MODE:'mock',API_BASE:''};
+const CONFIG={MODE:'remote',API_BASE:'https://gochat-api.19882182434.workers.dev'};
 
 const err=m=>new Error(m);
 const qs=new URLSearchParams(location.search);
