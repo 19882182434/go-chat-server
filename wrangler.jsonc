@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sms-server",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-03",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chat-database",
+      "database_id": "442572b5-8f9e-474a-8c46-6fc69b236703"
+    }
+  ]
+}
